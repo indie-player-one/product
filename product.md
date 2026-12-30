@@ -8,6 +8,14 @@ Indie Player One (IPO) provides player accounts, game data services and a public
 
 A published game can have a public page with a description, screenshots and links to playable builds or stores. A studio can use one link across platforms and publish news. Players can opt into game, publisher or platform news and unsubscribe separately. Connecting a game does not automatically grant permission to email the player. A listing does not guarantee traffic.
 
+### Marketplace modules
+
+Publishers can unlock the following [Marketplace](https://indieplayerone.com/marketplace) modules for free. Enable each module for selected games or for all current and future games. Disabling a module keeps its data.
+
+- **Changelog** — Publish release notes on a published game's public page and in its player profile. Connected players receive an inbox notification. A studio can announce a new level or patch without updating the game client.
+- **Feedback** — Give selected signed-in players access to an in-game reporting tool. With the [Godot feedback overlay](https://github.com/indie-player-one/sdk-godot/blob/main/ipo_feedback.gd), playtesters can mark a problem on a screenshot, describe it and send it to the studio. Publishers can review reports and reply from the dashboard. The overlay requires integration in the game.
+- **Marketing** — Plan campaigns, save links and compare activity with daily new player counts. If Changelog is active, releases appear on the same timeline. This helps a studio compare a trailer launch with a patch. A spike alone cannot tell which event brought players in.
+
 ### Player identity
 
 Players can approve a connection through an OpenID Connect device flow. A stable game-specific player ID can link progress across devices without a studio maintaining its own password system. Display names can change. Existing accounts and saves need an explicit linking or migration plan. A game with working platform accounts may gain little from a second sign-in.
@@ -39,6 +47,41 @@ IPO friends can exchange game invitations and predefined replies. Games can repo
 A developer account and game draft provide a public Dev client ID. Test connections, statistics and saves are separate from production. Production requires a publisher and a published game. The game requests permissions for the services it uses. Server keys belong only on a trusted backend.
 
 The [Godot SDK](https://github.com/indie-player-one/sdk-godot/blob/main/ipo_login.gd) and [JavaScript SDK](https://github.com/indie-player-one/sdk-js/blob/main/ipo-login.mjs) provide sign-in and game service helpers. Other runtimes need compatible authentication and HTTP support. Integration effort depends on existing identity, storage, consent UI and network error handling. Online services require connectivity.
+
+## Estimated AI working time
+
+**All times below cover AI work only. Allow additional time for manual testing, code review and any setup you perform yourself.** The checks listed below describe what to verify manually after the AI finishes.
+
+These rough estimates are unverified. They assume a working Godot 4 or JavaScript project, an existing account menu, a developer account, a test player and an AI assistant with access to the tools needed for each step.
+
+### First sign-in
+
+| Step | Manual check (extra time) | Estimated AI time |
+| --- | --- | ---: |
+| Create a game draft and copy its Dev client ID | The test configuration uses the Dev ID | 5 min |
+| Add the official SDK and configure the connection | The project starts with the SDK loaded | 5 min |
+| Connect the existing menu to the sign-in flow | A player can open the approval page and cancel | 10 min |
+| Prepare automated checks for approval, cancellation and sign-out | The menu reflects each state and guest progress remains intact | 10 min |
+
+We estimate about 30 minutes of AI work for the initial sign-in setup, plus manual testing and review. Skip steps already completed.
+
+### Optional features
+
+Each row estimates the AI work needed to prepare one feature for a first manual test once its prerequisites are in place. Choose only the rows relevant to the game.
+
+| Feature | Setup and manual checks | Additional AI time |
+| --- | --- | ---: |
+| Game listing | With copy and artwork ready, add a screenshot and a playable link, then check the preview | 5–10 min |
+| Email subscriptions | With a published game, check that a test player can opt in and unsubscribe | 5–10 min |
+| Changelog | Enable the module for a published game, publish a release note and check a connected player's inbox | 5–10 min |
+| Marketing | Enable the module, add a campaign link and check its date against existing player counts | 5–10 min |
+| Feedback | With Godot sign-in working, enable access for a tester, add the overlay, submit an annotated screenshot and reply | 15–30 min |
+| Cloud saves | With save permissions and an existing JSON save, write and reload one test slot and compare progress | 15–30 min |
+| Analytics | With statistics permission, send one existing milestone and check the reported value | 10–20 min |
+| Leaderboards | With score data and a trusted backend in place, configure a ranking and verify the order of two test scores | 15–30 min |
+| Invitations | With two authorized friends, send an invitation and verify a reply | 15–30 min |
+
+These estimates exclude account migration, custom backends, offline conflict handling, new UI design, cross-platform QA and release work. If a prerequisite is missing, assess it separately.
 
 ## Planned features
 
