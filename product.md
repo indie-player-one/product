@@ -14,7 +14,12 @@ Publishers can unlock the following [Marketplace](https://indieplayerone.com/mar
 
 - **Changelog** — Publish release notes on a published game's public page and in its player profile. Connected players receive an inbox notification. A studio can announce a new level or patch without updating the game client.
 - **Feedback** — Give selected signed-in players access to an in-game reporting tool. With the [Godot feedback overlay](https://github.com/indie-player-one/sdk-godot/blob/main/ipo_feedback.gd), playtesters can mark a problem on a screenshot, describe it and send it to the studio. Publishers can review reports and reply from the dashboard. The overlay requires integration in the game.
-- **Marketing** — Plan campaigns, save links and compare activity with daily new player counts. If Changelog is active, releases appear on the same timeline. This helps a studio compare a trailer launch with a patch. A spike alone cannot tell which event brought players in.
+- **Marketing** — Plan campaigns, track posts by channel and organize screenshots, trailers and copy in a private asset library. Compare marketing activity with daily new player counts. With Changelog enabled, releases appear on the same timeline.
+- **Short Links** — Create links on `goto.indieplayerone.com` without changing your game or installing an SDK. Use separate links for Discord and a newsletter even when both point to the same store page. Each link shows lifetime clicks and daily counts for the last 14 days. Change the destination without losing the URL or its history. Disabling Short Links pauses redirects until you re-enable it.
+
+Marketing and Short Links work independently. With both enabled for the same game, create and share links before launch, then attach them to a marketing action after publication. You can also start an action from a link with its title and creation date prefilled. The marketing log shows total clicks across the linked URLs, including earlier clicks. Expand the list to see each link’s count and open its chart. Deleting the action leaves the links and counts intact.
+
+The publisher MCP connection lets an assistant manage links, read click counts and link campaigns from the same game. For example, use `create_short_link` before publication, `create_marketing_action_from_short_link` afterwards and `get_short_link` to review results. Repeat visits and automated requests can count as clicks. These figures cannot tell you how many distinct people clicked or which clicks led to new players.
 
 ### Player identity
 
@@ -75,6 +80,7 @@ Each row estimates the AI work needed to prepare one feature for a first manual 
 | Email subscriptions | With a published game, check that a test player can opt in and unsubscribe | 5–10 min |
 | Changelog | Enable the module for a published game, publish a release note and check a connected player's inbox | 5–10 min |
 | Marketing | Enable the module, add a campaign link and check its date against existing player counts | 5–10 min |
+| Short Links | Enable the module, create a link and check the redirect and click count. Optionally attach it to a marketing action and verify the earlier click appears. | 5–10 min |
 | Feedback | With Godot sign-in working, enable access for a tester, add the overlay, submit an annotated screenshot and reply | 15–30 min |
 | Cloud saves | With save permissions and an existing JSON save, write and reload one test slot and compare progress | 15–30 min |
 | Analytics | With statistics permission, send one existing milestone and check the reported value | 10–20 min |
